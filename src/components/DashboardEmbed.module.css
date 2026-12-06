@@ -98,7 +98,7 @@
 }
 
 .placeholderTitle {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 1.125rem;
   color: var(--navy);
 }

@@ -9,7 +9,7 @@
 }
 
 .blockHeader h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--fs-xl);
   font-weight: 600;
 }
@@ -24,7 +24,7 @@
 }
 
 .intro {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--fs-lg);
   line-height: 1.55;
   color: var(--navy);
@@ -70,7 +70,7 @@
 
 .questions p {
   max-width: 44rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 1.1875rem;
   line-height: 1.5;
   color: var(--navy);
@@ -136,7 +136,7 @@
 }
 
 .datasetText h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--fs-lg);
   font-weight: 600;
 }
@@ -162,7 +162,7 @@
 }
 
 .datasetFacts dt {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.1;
@@ -218,7 +218,7 @@
 .table tbody th {
   width: 32%;
   padding-top: 0.75rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
 }

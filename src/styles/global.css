@@ -1,7 +1,7 @@
 /* ============================================================
    Global Health Dashboard — sistema visivo
    Identità istituzionale: blu navy, filetti sottili, tipografia
-   editoriale (Source Serif 4 per i titoli, IBM Plex Sans per i testi).
+   sobria (IBM Plex Sans per titoli e testi).
    ============================================================ */
 
 :root {
@@ -28,7 +28,7 @@
 
   /* Tipografia */
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-display: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
@@ -83,8 +83,10 @@ h2,
 h3,
 h4 {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--navy);
   text-wrap: balance;
 }
@@ -181,7 +183,7 @@ main:focus {
 }
 
 .serif {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
 }
 
 .tabular {

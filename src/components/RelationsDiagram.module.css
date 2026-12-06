@@ -24,7 +24,7 @@
 }
 
 .nodeTitle {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 17px;
   font-weight: 600;
   fill: var(--navy);
@@ -127,7 +127,7 @@
     padding: 0.7rem 0.9rem;
     background: var(--white);
     border: 1px solid var(--rule);
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 600;
     color: var(--navy);
   }

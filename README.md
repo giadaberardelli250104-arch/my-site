@@ -59,4 +59,4 @@ I testi del sito sono raccolti in `src/data/content.ts`. Le grafiche accompagnat
 
 ## Identità visiva
 
-Colori e tipografia sono definiti come variabili in `src/styles/global.css`: blu navy `#102A43` (colore principale), blu istituzionale `#1D4E89`, blu medio `#3478A8`, azzurro tenue `#DCEAF4`, grigio freddo `#F2F5F8`, testo `#263746`. Titoli in Source Serif 4, testi e interfaccia in IBM Plex Sans.
+Colori e tipografia sono definiti come variabili in `src/styles/global.css`: blu navy `#102A43` (colore principale), blu istituzionale `#1D4E89`, blu medio `#3478A8`, azzurro tenue `#DCEAF4`, grigio freddo `#F2F5F8`, testo `#263746`. Titoli, testi e interfaccia in IBM Plex Sans (titoli in semibold con spaziatura ridotta).
