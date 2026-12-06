@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "build:preview": "tsc --noEmit && BASE_PATH=./ VITE_ROUTER=memory vite build --outDir dist-preview",
     "typecheck": "tsc --noEmit"
   },
   "engines": {

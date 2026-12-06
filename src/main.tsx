@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter } from 'react-router-dom';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/source-serif-4/wght-italic.css';
@@ -10,10 +10,17 @@ import App from './App';
 // Il percorso base (es. /my-site/ su GitHub Pages) viene da vite.config.ts.
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+// VITE_ROUTER=memory: navigazione senza modificare l'indirizzo, per le anteprime
+// ospitate in un frame (es. un artifact di claude.ai). Di norma: BrowserRouter.
+const app =
+  import.meta.env.VITE_ROUTER === 'memory' ? (
+    <MemoryRouter>
+      <App />
+    </MemoryRouter>
+  ) : (
     <BrowserRouter basename={basename}>
       <App />
     </BrowserRouter>
-  </StrictMode>,
-);
+  );
+
+createRoot(document.getElementById('root')!).render(<StrictMode>{app}</StrictMode>);
