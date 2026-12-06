@@ -1,0 +1,67 @@
+.map {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sphere {
+  fill: rgba(229, 235, 225, 0.45);
+  stroke: var(--sage-300);
+  stroke-width: 1;
+}
+
+.parallel {
+  stroke: var(--sage-300);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 5;
+}
+
+.equator {
+  stroke: var(--sage-500);
+  stroke-width: 0.9;
+  stroke-dasharray: 6 5;
+}
+
+.dots {
+  fill: none;
+  stroke-width: 4.1;
+  stroke-linecap: round;
+  animation: reveal 1.6s var(--ease) 0.15s both;
+}
+
+.labels text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  fill: var(--ink-faint);
+}
+
+.scan {
+  fill: var(--lime);
+  opacity: 0;
+  animation: scan 1.6s var(--ease) 0.15s both;
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes scan {
+  0% {
+    opacity: 0.9;
+    transform: translateX(0);
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(958px);
+  }
+}

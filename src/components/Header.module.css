@@ -1,0 +1,227 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(252, 251, 247, 0.86);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.scrolled {
+  border-bottom-color: var(--line-soft);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.list {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-radius: 999px;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.link:hover {
+  color: var(--petrol-900);
+  background: var(--sage-100);
+}
+
+.active {
+  color: var(--petrol-900);
+}
+
+.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--petrol-700);
+}
+
+.dashboardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--petrol-900);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--petrol-900);
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.dashboardLink svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.dashboardLink:hover,
+.dashboardActive {
+  background: var(--petrol-900);
+  color: var(--ivory);
+}
+
+.toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    cursor: pointer;
+  }
+
+  .toggleLines,
+  .toggleLines::before,
+  .toggleLines::after {
+    display: block;
+    width: 18px;
+    height: 1.6px;
+    background: var(--petrol-900);
+    border-radius: 2px;
+    transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
+  }
+
+  .toggleLines {
+    position: relative;
+  }
+
+  .toggleLines::before,
+  .toggleLines::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .toggleLines::before {
+    top: -6px;
+  }
+
+  .toggleLines::after {
+    top: 6px;
+  }
+
+  .isOpen .toggleLines {
+    background: transparent;
+  }
+
+  .isOpen .toggleLines::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .isOpen .toggleLines::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+    padding: 1.5rem var(--gutter) 2rem;
+    background: var(--paper);
+    border-top: 1px solid var(--line-soft);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
+  }
+
+  .isOpen .nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s var(--ease), transform 0.25s var(--ease);
+  }
+
+  .isOpen {
+    background: var(--paper);
+  }
+
+  .list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .link {
+    display: flex;
+    padding: 1rem 0.25rem;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 1.25rem;
+  }
+
+  .link:hover {
+    background: transparent;
+  }
+
+  .active::after {
+    left: auto;
+    right: 0.5rem;
+    top: 50%;
+    bottom: auto;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0;
+    background: var(--lime);
+    box-shadow: 0 0 0 3px var(--petrol-900);
+  }
+
+  .dashboardLink {
+    justify-content: center;
+    padding: 0.95rem 1rem;
+    font-size: 1rem;
+    background: var(--petrol-900);
+    color: var(--ivory);
+  }
+}

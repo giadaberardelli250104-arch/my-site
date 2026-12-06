@@ -1,0 +1,64 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--petrol-900);
+}
+
+.mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+
+.ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.grid {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  opacity: 0.55;
+}
+
+.dot {
+  fill: var(--lime);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.name {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  margin-top: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.light {
+  color: var(--ivory);
+}
+
+.light .dot {
+  stroke: var(--petrol-900);
+}
+
+.light .tagline {
+  color: var(--petrol-300);
+}

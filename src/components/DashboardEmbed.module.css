@@ -1,0 +1,131 @@
+.frame {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--ivory);
+}
+
+.barTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.barTitle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.barLink {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--petrol-700);
+  text-underline-offset: 3px;
+}
+
+.viewport {
+  position: relative;
+  min-height: clamp(520px, 72vh, 900px);
+}
+
+.iframe {
+  display: block;
+  width: 100%;
+  height: clamp(520px, 80vh, 1000px);
+  border: 0;
+}
+
+.component .viewport {
+  min-height: 0;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0 / 24px 24px,
+    linear-gradient(180deg, var(--paper), var(--sage-50));
+}
+
+.placeholderText {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--sage-300);
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner[data-pos='tl'] {
+  top: 20px;
+  left: 20px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.corner[data-pos='tr'] {
+  top: 20px;
+  right: 20px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.corner[data-pos='bl'] {
+  bottom: 20px;
+  left: 20px;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.corner[data-pos='br'] {
+  bottom: 20px;
+  right: 20px;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+@media (max-width: 640px) {
+  .viewport {
+    min-height: 440px;
+  }
+
+  .placeholderText {
+    max-width: 16rem;
+    text-align: center;
+    line-height: 1.6;
+  }
+}

@@ -1,0 +1,107 @@
+.header {
+  position: relative;
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem) 0;
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 90% at 85% 10%, #000 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 90% at 85% 10%, #000 10%, transparent 70%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.withAside {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.text {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 46rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-3xl);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.lead {
+  font-size: var(--fs-md);
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 40rem;
+}
+
+.aside {
+  position: relative;
+}
+
+.meta {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.metaItem {
+  padding: 1.25rem 1.5rem 1.5rem 0;
+}
+
+.metaItem + .metaItem {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--line);
+}
+
+.metaItem dt {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.metaItem dd {
+  margin: 0.35rem 0 0;
+  font-weight: 700;
+  color: var(--petrol-900);
+}
+
+@media (max-width: 900px) {
+  .withAside {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metaItem,
+  .metaItem + .metaItem {
+    padding: 1rem 1rem 1rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+}

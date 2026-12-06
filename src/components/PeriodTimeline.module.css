@@ -1,0 +1,104 @@
+.figure {
+  margin: 0;
+  --track: var(--sage-200);
+  --tick: var(--ink-muted);
+  --tick-strong: var(--petrol-900);
+  --window: var(--petrol-800);
+  --window-text: var(--ivory);
+  --caption: var(--ink-muted);
+}
+
+.dark {
+  --track: rgba(246, 243, 234, 0.14);
+  --tick: var(--petrol-300);
+  --tick-strong: var(--ivory);
+  --window: var(--lime);
+  --window-text: var(--petrol-950);
+  --caption: var(--petrol-300);
+}
+
+.track {
+  position: relative;
+  height: 36px;
+  margin: 0 0 2.25rem;
+}
+
+.available {
+  position: absolute;
+  top: 15px;
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--track) 0 6px, transparent 6px 9px);
+}
+
+.window {
+  position: absolute;
+  top: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--window);
+  color: var(--window-text);
+  transform-origin: left;
+  animation: grow 1.1s var(--ease) both;
+}
+
+.windowLabel {
+  padding-inline: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tick {
+  position: absolute;
+  top: 44px;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tick);
+}
+
+.tick::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 1px;
+  height: 5px;
+  background: currentColor;
+}
+
+.tickStrong {
+  font-weight: 800;
+  color: var(--tick-strong);
+}
+
+.caption {
+  font-size: var(--fs-xs);
+  color: var(--caption);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .tick:not(.tickStrong):not(:first-of-type) {
+    display: none;
+  }
+}

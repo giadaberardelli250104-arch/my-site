@@ -1,0 +1,46 @@
+.band {
+  padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+  background: var(--petrol-900);
+  color: var(--sage-200);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.motif {
+  width: 120px;
+  height: 60px;
+  fill: none;
+  stroke: var(--petrol-300);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.text {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 40rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  color: var(--ivory);
+}
+
+@media (max-width: 800px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .motif {
+    display: none;
+  }
+}

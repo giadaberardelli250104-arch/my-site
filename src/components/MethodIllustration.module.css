@@ -1,0 +1,73 @@
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bar {
+  fill: var(--sage-300);
+}
+
+.barAlt {
+  fill: var(--petrol-700);
+}
+
+.axis {
+  fill: none;
+  stroke: var(--ink-faint);
+  stroke-width: 0.8;
+}
+
+.dashed {
+  stroke: var(--petrol-700);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.accentLine {
+  stroke: var(--petrol-900);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.range {
+  fill: none;
+  stroke: var(--lime-ink);
+  stroke-width: 1;
+}
+
+.point {
+  fill: var(--petrol-700);
+}
+
+.pointSoft {
+  fill: var(--sage-500);
+  opacity: 0.8;
+}
+
+.pointAlt {
+  fill: var(--lime);
+  stroke: var(--lime-ink);
+  stroke-width: 0.8;
+}
+
+.residual {
+  stroke: var(--ink-faint);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+
+.series {
+  fill: none;
+  stroke: var(--petrol-800);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.seriesAlt {
+  fill: none;
+  stroke: var(--sage-500);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 5 3;
+}

@@ -1,0 +1,125 @@
+.footer {
+  position: relative;
+  background: var(--petrol-950);
+  color: var(--sage-200);
+  font-size: var(--fs-sm);
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 70%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 3rem;
+  padding-block: 4.5rem 3.5rem;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 26rem;
+}
+
+.description {
+  line-height: 1.7;
+  color: var(--sage-300);
+}
+
+.heading {
+  margin-bottom: 1.1rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.col ul {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.col a {
+  color: var(--ivory);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.col a:hover {
+  color: var(--lime);
+}
+
+.col p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.external {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 2px;
+}
+
+.external svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.author {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  color: var(--ivory);
+}
+
+.base {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid var(--line-dark);
+  font-size: var(--fs-xs);
+  color: var(--petrol-300);
+}
+
+@media (max-width: 980px) {
+  .inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about {
+    grid-column: 1 / -1;
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 1.5rem;
+  }
+}
