@@ -8,14 +8,14 @@ export default function NotFound() {
   return (
     <section className={styles.wrap} aria-labelledby="nf-title">
       <div className="container">
-        <p className="eyebrow">Errore 404</p>
+        <p className="kicker">Errore 404</p>
         <h1 id="nf-title" className={styles.title}>
           Questa pagina non esiste
         </h1>
         <p className={styles.text}>L’indirizzo potrebbe essere errato o la pagina potrebbe essere stata spostata.</p>
         <div className={styles.actions}>
           <ButtonLink to="/">Torna alla home</ButtonLink>
-          <ButtonLink to="/dashboard" variant="secondary" icon="dashboard">
+          <ButtonLink to="/dashboard" variant="secondary">
             Dashboard
           </ButtonLink>
         </div>

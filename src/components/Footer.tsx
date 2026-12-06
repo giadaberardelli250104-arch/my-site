@@ -9,10 +9,10 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.about}>
-          <Logo tone="light" />
+          <Logo tone="light" showTagline={false} />
           <p className={styles.description}>
-            {PROJECT.subtitle}. Un progetto di analisi dei dati sulle relazioni tra sviluppo economico, finanziamento
-            sanitario, risorse assistenziali ed esiti di salute.
+            {PROJECT.subtitle}. Progetto universitario di analisi dei dati sulle relazioni tra sviluppo economico,
+            finanziamento sanitario, risorse assistenziali ed esiti di salute.
           </p>
         </div>
 
@@ -35,11 +35,7 @@ export function Footer() {
             {SOURCE.publisher}
           </p>
           <a className={styles.external} href={SOURCE.url} target="_blank" rel="noopener noreferrer">
-            Consulta il database
-            <span className="visually-hidden"> (si apre in una nuova scheda)</span>
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M8 4H4v12h12v-4M11 4h5v5m0-5-8 8" />
-            </svg>
+            databank.worldbank.org ↗<span className="visually-hidden"> (si apre in una nuova scheda)</span>
           </a>
         </div>
 
@@ -55,11 +51,13 @@ export function Footer() {
         </div>
       </div>
 
-      <div className={`container ${styles.base}`}>
-        <p>
-          {PROJECT.fullName} · Periodo di osservazione {PROJECT.period.label}
-        </p>
-        <p>Progetto di {PROJECT.authors.join(' e ')}</p>
+      <div className={styles.base}>
+        <div className={`container ${styles.baseInner}`}>
+          <p>
+            {PROJECT.fullName} · Periodo di osservazione {PROJECT.period.label}
+          </p>
+          <p>Progetto di {PROJECT.authors.join(' e ')}</p>
+        </div>
       </div>
     </footer>
   );

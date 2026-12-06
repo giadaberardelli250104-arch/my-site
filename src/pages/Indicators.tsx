@@ -1,6 +1,5 @@
 import { ArticleLayout, type TocItem } from '../components/ArticleLayout';
 import { CtaBand } from '../components/CtaBand';
-import { DimensionIcon } from '../components/DimensionIcon';
 import { PageHeader } from '../components/PageHeader';
 import { RelationsDiagram } from '../components/RelationsDiagram';
 import { DIMENSIONS, INDICATOR_COUNT, PROJECT, SOURCE, type DimensionId } from '../data/content';
@@ -37,7 +36,7 @@ export default function Indicators() {
   return (
     <>
       <PageHeader
-        eyebrow="Indicatori"
+        section="Indicatori"
         title="Quattro dimensioni per descrivere salute e sviluppo"
         lead={`Gli indicatori selezionati dal database ${SOURCE.short} sono organizzati in quattro dimensioni: dal contesto economico, alle risorse destinate alla salute, fino agli esiti osservati nella popolazione.`}
         meta={[
@@ -67,11 +66,8 @@ export default function Indicators() {
         {DIMENSIONS.map((d) => (
           <section key={d.id} aria-labelledby={d.id} className={`${styles.block} ${styles.dimension}`}>
             <header className={styles.dimHeader}>
-              <span className={`${styles.dimIcon} ${d.id === 'esiti' ? styles.dimIconOutcome : ''}`}>
-                <DimensionIcon id={d.id} />
-              </span>
               <div>
-                <p className={styles.dimIndex}>Dimensione {d.index}</p>
+                <p className={styles.dimIndex}>Dimensione {Number(d.index)}</p>
                 <h2 id={d.id} className={styles.dimTitle}>
                   {d.name}
                 </h2>
@@ -106,9 +102,7 @@ export default function Indicators() {
                         {ind.name}
                         {ind.note && <span className={styles.note}>{ind.note}</span>}
                       </th>
-                      <td>
-                        <span className={styles.unit}>{ind.unit}</span>
-                      </td>
+                      <td className={styles.unit}>{ind.unit}</td>
                       <td>{ind.observes}</td>
                     </tr>
                   ))}

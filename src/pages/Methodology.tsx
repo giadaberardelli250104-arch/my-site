@@ -1,6 +1,5 @@
 import { ArticleLayout, type TocItem } from '../components/ArticleLayout';
 import { CtaBand } from '../components/CtaBand';
-import { DimensionIcon } from '../components/DimensionIcon';
 import { MethodIllustration } from '../components/MethodIllustration';
 import { PageHeader } from '../components/PageHeader';
 import { DIMENSIONS, METHODS, PROJECT, SOURCE } from '../data/content';
@@ -21,7 +20,7 @@ export default function Methodology() {
   return (
     <>
       <PageHeader
-        eyebrow="Metodologia"
+        section="Metodologia"
         title="Le elaborazioni statistiche previste"
         lead="Sei elaborazioni complementari per descrivere i dati, confrontare i Paesi, studiare le relazioni tra indicatori economici e sanitari e seguirne l’evoluzione tra il 2000 e il 2023."
         meta={[
@@ -56,7 +55,7 @@ export default function Methodology() {
                     return (
                       <li key={id}>
                         <a href={`#${id}`}>
-                          <span className={styles.stageIndex}>{m.index}</span>
+                          <span className={styles.stageIndex}>{Number(m.index)}.</span>
                           {m.name}
                         </a>
                       </li>
@@ -73,11 +72,11 @@ export default function Methodology() {
             <div className={styles.methodGrid}>
               <figure className={styles.art}>
                 <MethodIllustration id={m.id} />
-                <figcaption className="illustrative-note">Schema illustrativo</figcaption>
+                <figcaption className="fig-note">Schema illustrativo, senza dati del progetto</figcaption>
               </figure>
 
               <div className={styles.body}>
-                <p className={styles.index}>Elaborazione {m.index}</p>
+                <p className={styles.index}>Elaborazione {Number(m.index)} di {METHODS.length}</p>
                 <h2 id={m.id} className={styles.title}>
                   {m.name}
                 </h2>
@@ -94,7 +93,7 @@ export default function Methodology() {
                   <div>
                     <dt>Indicatori coinvolti</dt>
                     <dd>
-                      <ul className={styles.chips}>
+                      <ul className={styles.involves}>
                         {m.involves.map((label) => (
                           <li key={label}>{label}</li>
                         ))}
@@ -102,20 +101,11 @@ export default function Methodology() {
                     </dd>
                   </div>
                   <div>
-                    <dt>Dimensioni</dt>
+                    <dt>Dimensioni coinvolte</dt>
                     <dd>
-                      <ul className={styles.dims}>
-                        {DIMENSIONS.map((d) => {
-                          const on = m.dimensions.includes(d.id);
-                          return (
-                            <li key={d.id} className={on ? styles.dimOn : styles.dimOff}>
-                              <DimensionIcon id={d.id} className={styles.dimIcon} />
-                              <span>{d.short}</span>
-                              <span className="visually-hidden">{on ? ' (coinvolta)' : ' (non coinvolta)'}</span>
-                            </li>
-                          );
-                        })}
-                      </ul>
+                      {DIMENSIONS.filter((d) => m.dimensions.includes(d.id))
+                        .map((d) => d.name)
+                        .join('; ')}
                     </dd>
                   </div>
                 </dl>

@@ -8,6 +8,7 @@ const DOTS_PATH = MAP_DOTS.map(([x, y]) => `M${x} ${y}h0`).join('');
 const LAT_LABEL: Record<number, string> = { 60: '60°N', 30: '30°N', 0: '0°', [-30]: '30°S' };
 
 interface DotMapProps {
+  tone?: 'dark' | 'light';
   className?: string;
 }
 
@@ -15,33 +16,29 @@ interface DotMapProps {
  * Mappa del mondo a griglia di punti, puramente decorativa.
  * I punti hanno tutti lo stesso aspetto e non rappresentano alcun dato.
  */
-export function DotMap({ className = '' }: DotMapProps) {
+export function DotMap({ tone = 'dark', className = '' }: DotMapProps) {
   return (
     <svg
-      className={`${styles.map} ${className}`}
+      className={`${styles.map} ${tone === 'light' ? styles.light : ''} ${className}`}
       viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
       role="img"
       aria-label="Illustrazione: mappa del mondo composta da punti, senza valori associati"
     >
       <defs>
-        <linearGradient id="dotmap-tint" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="var(--petrol-700)" />
-          <stop offset="1" stopColor="var(--sage-500)" />
-        </linearGradient>
-        <clipPath id="dotmap-sphere">
+        <clipPath id={`dotmap-sphere-${tone}`}>
           <path d={SPHERE_PATH} />
         </clipPath>
       </defs>
 
       <path d={SPHERE_PATH} className={styles.sphere} />
 
-      <g clipPath="url(#dotmap-sphere)">
+      <g clipPath={`url(#dotmap-sphere-${tone})`}>
         {PARALLELS.map((p) => (
-          <line key={p.lat} x1={0} x2={MAP_WIDTH} y1={p.y} y2={p.y} className={p.lat === 0 ? styles.equator : styles.parallel} />
+          <line key={p.lat} x1={0} x2={MAP_WIDTH} y1={p.y} y2={p.y} className={styles.parallel} />
         ))}
       </g>
 
-      <path d={DOTS_PATH} className={styles.dots} stroke="url(#dotmap-tint)" />
+      <path d={DOTS_PATH} className={styles.dots} />
 
       <g className={styles.labels} aria-hidden="true">
         {PARALLELS.map((p) => (
@@ -50,8 +47,6 @@ export function DotMap({ className = '' }: DotMapProps) {
           </text>
         ))}
       </g>
-
-      <rect className={styles.scan} x="0" y="0" width="2" height={MAP_HEIGHT} />
     </svg>
   );
 }

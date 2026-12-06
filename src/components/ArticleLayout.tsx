@@ -20,19 +20,25 @@ export function ArticleLayout({ toc, tocTitle = 'In questa pagina', children }: 
   const [current, setCurrent] = useState(toc[0]?.id);
 
   useEffect(() => {
-    const sections = toc
-      .map((item) => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (!('IntersectionObserver' in window) || sections.length === 0) return undefined;
+    // Osserva l'intera sezione che contiene ciascun titolo, non solo il titolo.
+    const targets = new Map<Element, string>();
+    toc.forEach((item) => {
+      const heading = document.getElementById(item.id);
+      if (heading) targets.set(heading.closest('section') ?? heading, item.id);
+    });
+    if (!('IntersectionObserver' in window) || targets.size === 0) return undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setCurrent(visible[0].target.id);
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const id = visible[0] && targets.get(visible[0].target);
+        if (id) setCurrent(id);
       },
-      { rootMargin: '-20% 0px -65% 0px' },
+      { rootMargin: '-30% 0px -60% 0px' },
     );
-    sections.forEach((s) => observer.observe(s));
+    targets.forEach((_, el) => observer.observe(el));
     return () => observer.disconnect();
   }, [toc]);
 
@@ -48,7 +54,7 @@ export function ArticleLayout({ toc, tocTitle = 'In questa pagina', children }: 
                 className={current === item.id ? styles.current : undefined}
                 aria-current={current === item.id ? 'location' : undefined}
               >
-                <span className={styles.tocIndex}>{String(i + 1).padStart(2, '0')}</span>
+                <span className={styles.tocIndex}>{i + 1}</span>
                 {item.label}
               </a>
             </li>

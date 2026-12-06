@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ButtonLink } from '../components/Button';
 import { CtaBand } from '../components/CtaBand';
-import { DimensionIcon } from '../components/DimensionIcon';
 import { DotMap } from '../components/DotMap';
-import { MethodIllustration } from '../components/MethodIllustration';
 import { PeriodTimeline } from '../components/PeriodTimeline';
 import { SectionHeading } from '../components/SectionHeading';
 import { DIMENSIONS, INDICATOR_COUNT, METHODS, OBJECTIVES, PROJECT, SOURCE } from '../data/content';
@@ -15,89 +13,92 @@ export default function Home() {
 
   return (
     <>
-      {/* ---------- Hero ---------- */}
+      {/* ---------- Apertura ---------- */}
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.heroText}>
-            <p className="eyebrow">Progetto di analisi dei dati · {SOURCE.short}</p>
+            <p className="kicker">Progetto di ricerca · Analisi economico-statistica</p>
             <h1 id="hero-title" className={styles.heroTitle}>
-              Global
-              <br />
-              Health
+              {PROJECT.fullName}
             </h1>
-            <p className={styles.heroSubtitle}>{PROJECT.subtitle}</p>
+            <p className={styles.heroSubtitle}>{PROJECT.subtitle}.</p>
+            <p className={styles.heroAuthors}>
+              A cura di <strong>{PROJECT.authors[0]}</strong> e <strong>{PROJECT.authors[1]}</strong>
+            </p>
             <p className={styles.heroIntro}>
               Un’analisi dei dati della Banca Mondiale sul legame tra sviluppo economico, risorse destinate alla salute e
               condizioni di salute della popolazione, osservato Paese per Paese lungo oltre due decenni.
             </p>
             <div className={styles.heroActions}>
-              <ButtonLink to="/dashboard" icon="dashboard">
-                Apri la dashboard
-              </ButtonLink>
+              <ButtonLink to="/dashboard">Apri la dashboard</ButtonLink>
               <ButtonLink to="/progetto" variant="secondary">
                 Approfondisci il progetto
               </ButtonLink>
             </div>
           </div>
 
-          <figure className={styles.heroFigure}>
-            <DotMap />
-            <figcaption className={styles.heroCaption}>
-              <span className="illustrative-note">Illustrazione</span>
-              <span>Proiezione Equal Earth · il disegno non rappresenta dati</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div className="container">
-          <dl className={styles.facts}>
-            <div>
-              <dt>Periodo di osservazione</dt>
-              <dd className="tabular">{PROJECT.period.label}</dd>
-            </div>
-            <div>
-              <dt>Dimensioni di analisi</dt>
-              <dd className="tabular">{DIMENSIONS.length}</dd>
-            </div>
-            <div>
-              <dt>Indicatori selezionati</dt>
-              <dd className="tabular">{INDICATOR_COUNT}</dd>
-            </div>
-            <div>
-              <dt>Fonte dei dati</dt>
-              <dd>
-                {SOURCE.short} <span className={styles.factNote}>{SOURCE.publisher}</span>
-              </dd>
-            </div>
-          </dl>
+          <aside className={styles.sheet} aria-labelledby="scheda">
+            <h2 id="scheda" className={styles.sheetTitle}>
+              Scheda del progetto
+            </h2>
+            <dl className={styles.sheetList}>
+              <div>
+                <dt>Fonte dei dati</dt>
+                <dd>
+                  {SOURCE.name} ({SOURCE.short}), {SOURCE.publisher}
+                </dd>
+              </div>
+              <div>
+                <dt>Periodo</dt>
+                <dd className="tabular">{PROJECT.period.label}</dd>
+              </div>
+              <div>
+                <dt>Unità di analisi</dt>
+                <dd>Singoli Stati, esclusi gli aggregati geografici</dd>
+              </div>
+              <div>
+                <dt>Indicatori</dt>
+                <dd>
+                  {INDICATOR_COUNT}, in {DIMENSIONS.length} dimensioni
+                </dd>
+              </div>
+              <div>
+                <dt>Elaborazioni</dt>
+                <dd>{METHODS.length} tecniche statistiche</dd>
+              </div>
+            </dl>
+            <Link to="/progetto#dataset" className="text-link">
+              Dataset e criteri di selezione
+            </Link>
+          </aside>
         </div>
       </section>
 
       {/* ---------- Problema di ricerca ---------- */}
-      <section className={styles.section} aria-labelledby="problema">
+      <section className={`${styles.section} ${styles.cool}`} aria-labelledby="problema">
         <div className={`container ${styles.problem}`}>
-          <div>
-            <p className="eyebrow">Il problema di ricerca</p>
+          <p className="kicker">Il problema di ricerca</p>
+          <div className={styles.problemBody}>
             <h2 id="problema" className={styles.statement}>
               Paesi con livelli di ricchezza diversi destinano alla salute risorse diverse. In che misura queste
               differenze si riflettono sulla salute della popolazione?
             </h2>
-          </div>
-          <div className={styles.problemText}>
-            <p className="lead">
-              Il progetto studia le relazioni tra PIL e sviluppo economico, spesa sanitaria e modalità di finanziamento,
-              risorse strutturali e personale sanitario, e risultati di salute.
-            </p>
-            <p>
-              L’obiettivo è leggere queste quattro componenti come parti di uno stesso percorso: dalla ricchezza
-              prodotta, alle risorse che un Paese dedica alla salute, alla capacità assistenziale che ne deriva, fino
-              agli esiti osservati nella popolazione.
-            </p>
-            <ol className={styles.chain} aria-label="Le quattro componenti studiate">
+            <div className={styles.problemCols}>
+              <p>
+                Il progetto studia le relazioni tra PIL e sviluppo economico, spesa sanitaria e modalità di
+                finanziamento, risorse strutturali e personale sanitario, e risultati di salute.
+              </p>
+              <p>
+                Le quattro componenti sono lette come parti di uno stesso percorso: dalla ricchezza prodotta, alle
+                risorse che un Paese dedica alla salute, alla capacità assistenziale che ne deriva, fino agli esiti
+                osservati nella popolazione.
+              </p>
+            </div>
+            <ol className={styles.flow} aria-label="Il percorso delle quattro componenti">
               {DIMENSIONS.map((d) => (
                 <li key={d.id}>
-                  <DimensionIcon id={d.id} className={styles.chainIcon} />
-                  <span>{d.short}</span>
+                  <span className={styles.flowStep}>{Number(d.index)}</span>
+                  <span className={styles.flowName}>{d.name}</span>
                 </li>
               ))}
             </ol>
@@ -106,16 +107,15 @@ export default function Home() {
       </section>
 
       {/* ---------- Obiettivi ---------- */}
-      <section className={`${styles.section} ${styles.tinted}`} aria-labelledby="obiettivi">
-        <div className="container">
+      <section className={styles.section} aria-labelledby="obiettivi">
+        <div className={`container ${styles.objectivesWrap}`}>
           <SectionHeading
             id="obiettivi"
-            eyebrow="Obiettivi dell’analisi"
-            title="Quattro azioni per leggere i dati sulla salute globale"
-            align="split"
+            kicker="Obiettivi dell’analisi"
+            title="Che cosa si propone l’analisi"
             intro={
               <p>
-                Gli obiettivi descrivono ciò che l’analisi si propone di fare. I risultati delle elaborazioni saranno
+                Gli obiettivi descrivono ciò che l’analisi intende fare. I risultati delle elaborazioni saranno
                 consultabili nella dashboard.
               </p>
             }
@@ -123,9 +123,11 @@ export default function Home() {
           <ol className={styles.objectives}>
             {OBJECTIVES.map((o, i) => (
               <li key={o.title}>
-                <span className={styles.objectiveIndex}>{String(i + 1).padStart(2, '0')}</span>
-                <h3>{o.title}</h3>
-                <p>{o.text}</p>
+                <span className={styles.objectiveNum}>{i + 1}</span>
+                <div>
+                  <h3>{o.title}</h3>
+                  <p>{o.text}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -133,163 +135,137 @@ export default function Home() {
       </section>
 
       {/* ---------- Le quattro dimensioni ---------- */}
-      <section className={styles.section} aria-labelledby="dimensioni">
-        <div className="container">
+      <section className={styles.sectionAfter} aria-labelledby="dimensioni">
+        <div className={`container ${styles.ruled}`}>
           <SectionHeading
             id="dimensioni"
-            eyebrow="Le quattro dimensioni"
+            kicker="Le quattro dimensioni"
             title="Dall’economia agli esiti di salute"
-            align="split"
+            layout="split"
             intro={
               <p>
-                Gli indicatori selezionati dal database {SOURCE.short} sono organizzati in quattro dimensioni chiave, che
-                descrivono ciascuna un aspetto diverso del rapporto tra sviluppo e salute.
+                Gli indicatori selezionati dal database {SOURCE.short} sono organizzati in quattro dimensioni, ciascuna
+                dedicata a un aspetto diverso del rapporto tra sviluppo e salute.
               </p>
             }
           />
-          <ul className={styles.dimensions}>
+          <div className={styles.dimTable} role="list">
             {DIMENSIONS.map((d) => (
-              <li key={d.id} className={styles.dimension}>
-                <Link to={`/indicatori#${d.id}`} className={styles.dimensionLink}>
-                  <div className={styles.dimensionTop}>
-                    <span className={styles.dimensionIconWrap}>
-                      <DimensionIcon id={d.id} className={styles.dimensionIcon} />
-                    </span>
-                    <span className={styles.dimensionIndex}>{d.index}</span>
-                  </div>
+              <div key={d.id} className={styles.dimRow} role="listitem">
+                <div className={styles.dimName}>
+                  <span className={styles.dimIndex}>Dimensione {Number(d.index)}</span>
                   <h3>{d.name}</h3>
-                  <p className={styles.dimensionQuestion}>{d.question}</p>
-                  <ul className={styles.dimensionIndicators}>
-                    {d.indicators.map((ind) => (
-                      <li key={ind.name + ind.unit}>
-                        {ind.name}
-                        <span> · {ind.unit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <span className={styles.dimensionMore}>
-                    {d.indicators.length} {d.indicators.length === 1 ? 'indicatore' : 'indicatori'}
-                    <svg viewBox="0 0 20 20" aria-hidden="true">
-                      <path d="M4 10h12m-5-5 5 5-5 5" />
-                    </svg>
-                  </span>
+                </div>
+                <p className={styles.dimQuestion}>{d.question}</p>
+                <ul className={styles.dimIndicators}>
+                  {d.indicators.map((ind) => (
+                    <li key={ind.name + ind.unit}>
+                      {ind.name} <span>({ind.unit})</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link to={`/indicatori#${d.id}`} className={styles.dimLink}>
+                  Scheda<span className="visually-hidden"> della dimensione {d.name}</span> →
                 </Link>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
       {/* ---------- Fonte e periodo ---------- */}
-      <section className={`${styles.section} ${styles.dark}`} aria-labelledby="dati">
-        <div className="container">
-          <SectionHeading
-            id="dati"
-            tone="light"
-            eyebrow="Fonte dei dati e periodo"
-            title={`${SOURCE.name}, ${PROJECT.period.label}`}
-            align="split"
-            intro={
-              <p>
-                {SOURCE.name} ({SOURCE.short}) è il principale database della {SOURCE.publisher} dedicato allo sviluppo
-                globale. I dati sono disponibili gratuitamente in formato CSV.
-              </p>
-            }
-          />
-          <dl className={styles.sourceFacts}>
-            {SOURCE.facts.map((f) => (
-              <div key={f.label}>
-                <dt className="tabular">{f.value}</dt>
-                <dd>{f.label}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className={`${styles.section} ${styles.navy}`} aria-labelledby="dati">
+        <div className={`container ${styles.dataGrid}`}>
+          <div className={styles.dataText}>
+            <p className="kicker kicker-light">Fonte dei dati e periodo</p>
+            <h2 id="dati" className={styles.dataTitle}>
+              {SOURCE.name}
+            </h2>
+            <p className={styles.dataLead}>
+              Il {SOURCE.short} è il principale database della {SOURCE.publisher} dedicato allo sviluppo globale. I dati
+              sono disponibili gratuitamente in formato CSV.
+            </p>
+            <dl className={styles.sourceFacts}>
+              {SOURCE.facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="tabular">{f.value}</dt>
+                  <dd>{f.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <figure className={styles.dataMap}>
+            <DotMap tone="light" />
+            <figcaption>Illustrazione cartografica, proiezione Equal Earth. Il disegno non rappresenta dati.</figcaption>
+          </figure>
+        </div>
 
-          <div className={styles.selection}>
-            <div className={styles.selectionTimeline}>
-              <h3>Periodo di osservazione</h3>
-              <PeriodTimeline tone="dark" />
-            </div>
-            <div className={styles.selectionCriteria}>
-              <h3>Criteri di selezione</h3>
-              <ul>
-                <li>
-                  <strong>Copertura geografica.</strong> Solo i dati dei singoli Stati; gli aggregati per area geografica
-                  sono esclusi.
-                </li>
-                <li>
-                  <strong>Copertura temporale.</strong> Dal 2000 al 2023, per limitare il più possibile i problemi dovuti
-                  alla mancanza di dati per alcuni indicatori.
-                </li>
-              </ul>
-              <ButtonLink to="/progetto#dataset" variant="light">
-                Dataset e criteri
-              </ButtonLink>
-            </div>
+        <div className={`container ${styles.selection}`}>
+          <div>
+            <h3 className={styles.selectionTitle}>Periodo di osservazione</h3>
+            <PeriodTimeline tone="dark" />
+          </div>
+          <div>
+            <h3 className={styles.selectionTitle}>Criteri di selezione</h3>
+            <dl className={styles.criteria}>
+              <div>
+                <dt>Copertura geografica</dt>
+                <dd>Solo i dati dei singoli Stati; gli aggregati per area geografica sono esclusi.</dd>
+              </div>
+              <div>
+                <dt>Copertura temporale</dt>
+                <dd>
+                  Dal 2000 al 2023, per limitare il più possibile i problemi dovuti alla mancanza di dati per alcuni
+                  indicatori.
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
       {/* ---------- Metodologia ---------- */}
-      <section className={styles.section} aria-labelledby="metodo">
-        <div className="container">
-          <SectionHeading
-            id="metodo"
-            eyebrow="Metodologia statistica"
-            title="Sei elaborazioni, dalla descrizione ai modelli"
-            align="split"
-            intro={
-              <p>
-                L’analisi procede dalla sintesi delle distribuzioni al confronto tra Paesi, fino allo studio delle
-                relazioni tra indicatori e della loro evoluzione nel tempo.
-              </p>
-            }
-          />
+      <section className={`${styles.section} ${styles.cool}`} aria-labelledby="metodo">
+        <div className={`container ${styles.methodGrid}`}>
+          <div className={styles.methodIntro}>
+            <p className="kicker">Metodologia statistica</p>
+            <h2 id="metodo" className={styles.methodTitle}>
+              Dalla descrizione dei dati ai modelli
+            </h2>
+            <p>
+              L’analisi procede dalla sintesi delle distribuzioni al confronto tra Paesi, fino allo studio delle
+              relazioni tra indicatori e della loro evoluzione nel tempo.
+            </p>
+            <Link to="/metodologia" className="text-link">
+              La metodologia nel dettaglio
+            </Link>
+          </div>
           <ol className={styles.methods}>
-            {METHODS.map((m) => (
+            {METHODS.map((m, i) => (
               <li key={m.id}>
                 <Link to={`/metodologia#${m.id}`} className={styles.method}>
-                  <div className={styles.methodArt}>
-                    <MethodIllustration id={m.id} />
-                  </div>
-                  <div>
-                    <span className={styles.methodIndex}>{m.index}</span>
-                    <h3>{m.name}</h3>
-                    <p>{m.summary}</p>
-                  </div>
+                  <span className={styles.methodNum}>{i + 1}</span>
+                  <span className={styles.methodName}>{m.name}</span>
+                  <span className={styles.methodSummary}>{m.summary}</span>
                 </Link>
               </li>
             ))}
           </ol>
-          <p className={styles.methodsNote}>
-            <span className="illustrative-note">Schemi illustrativi</span>
-            Le piccole grafiche spiegano il tipo di elaborazione e non riportano dati del progetto.
-          </p>
         </div>
       </section>
 
       {/* ---------- Autrici ---------- */}
-      <section className={`${styles.section} ${styles.authorsSection}`} aria-labelledby="autrici">
+      <section className={styles.authorsSection} aria-labelledby="autrici">
         <div className={`container ${styles.authors}`}>
-          <div>
-            <p className="eyebrow">Le autrici</p>
-            <h2 id="autrici" className={styles.authorsTitle}>
-              Un progetto universitario di analisi dei dati
-            </h2>
-          </div>
+          <h2 id="autrici" className={styles.authorsLabel}>
+            Autrici
+          </h2>
           <ul className={styles.authorList}>
             {PROJECT.authors.map((name) => (
-              <li key={name}>
-                <span className={styles.initials} aria-hidden="true">
-                  {name
-                    .split(' ')
-                    .map((part) => part[0])
-                    .join('')}
-                </span>
-                <span className={styles.authorName}>{name}</span>
-              </li>
+              <li key={name}>{name}</li>
             ))}
           </ul>
+          <p className={styles.authorsNote}>Progetto universitario di analisi dei dati</p>
         </div>
       </section>
 

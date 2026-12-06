@@ -3,53 +3,42 @@
 }
 
 .blockHeader {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--navy);
 }
 
 .blockHeader h2 {
   font-family: var(--font-serif);
   font-size: var(--fs-xl);
-  font-weight: 500;
-}
-
-.blockIndex {
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--lime-ink);
-  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .prose {
   display: grid;
-  gap: 1.15rem;
-  max-width: 44rem;
+  gap: 1.1rem;
+  max-width: var(--measure);
   color: var(--ink-soft);
-  font-size: 1.0625rem;
+  font-size: var(--fs-md);
   line-height: 1.75;
 }
 
 .intro {
   font-family: var(--font-serif);
   font-size: var(--fs-lg);
-  line-height: 1.5;
-  color: var(--petrol-900);
+  line-height: 1.55;
+  color: var(--navy);
 }
 
 .sectionLead {
-  max-width: 44rem;
-  margin-bottom: 1.75rem;
+  max-width: var(--measure);
+  margin-bottom: 1.5rem;
   color: var(--ink-soft);
 }
 
 .sectionLead a,
 .notice a {
-  color: var(--petrol-700);
+  color: var(--blue);
   font-weight: 600;
   text-underline-offset: 3px;
 }
@@ -57,16 +46,15 @@
 /* Domande */
 
 .questions {
-  display: grid;
   list-style: none;
 }
 
 .questions li {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-columns: 3rem minmax(0, 1fr);
   gap: 1rem;
-  padding: 1.35rem 0;
-  border-bottom: 1px solid var(--line-soft);
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .questions li:first-child {
@@ -74,42 +62,35 @@
 }
 
 .qIndex {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--sage-300);
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  color: var(--petrol-800);
+  padding-top: 0.2rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--blue);
 }
 
 .questions p {
+  max-width: 44rem;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
-  line-height: 1.45;
-  color: var(--petrol-900);
-  padding-top: 0.25rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--navy);
 }
 
 /* Obiettivi */
 
 .objectives {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.5rem;
 }
 
 .objective {
-  padding: 1.5rem;
-  border-radius: var(--radius-lg);
-  background: var(--sage-50);
-  border: 1px solid var(--sage-100);
+  padding: 1.1rem 0 1.25rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .objective h3 {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
   font-size: 1.0625rem;
 }
 
@@ -118,79 +99,62 @@
 }
 
 .notice {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1.25rem;
-  padding: 1.25rem 1.5rem;
-  border-radius: var(--radius-lg);
-  border: 1px dashed var(--sage-500);
+  margin-top: 1.75rem;
+  padding: 1.1rem 1.35rem;
+  background: var(--blue-faint);
+  border: 1px solid var(--blue-soft);
   color: var(--ink-soft);
   font-size: var(--fs-sm);
-}
-
-.notice svg {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: var(--petrol-700);
-  stroke-width: 1.6;
-  stroke-linecap: round;
+  line-height: 1.65;
 }
 
 .notice strong {
-  color: var(--petrol-900);
+  color: var(--navy);
 }
 
 /* Dataset */
 
 .datasetCard {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  background: var(--paper);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  border: 1px solid var(--rule);
 }
 
 .datasetText {
   display: grid;
-  gap: 1rem;
+  gap: 0.9rem;
   justify-items: start;
   align-content: start;
-  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
   color: var(--ink-soft);
 }
 
 .datasetPublisher {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--petrol-700);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--blue);
 }
 
 .datasetText h3 {
   font-family: var(--font-serif);
   font-size: var(--fs-lg);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .datasetFacts {
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin: 0;
-  background: var(--petrol-900);
+  background: var(--navy);
 }
 
 .datasetFacts > div {
-  padding: 1.5rem;
-  border-bottom: 1px solid var(--line-dark);
+  padding: 1.35rem 1.4rem;
+  border-bottom: 1px solid var(--rule-dark);
 }
 
 .datasetFacts > div:nth-child(odd) {
-  border-right: 1px solid var(--line-dark);
+  border-right: 1px solid var(--rule-dark);
 }
 
 .datasetFacts > div:nth-last-child(-n + 2) {
@@ -199,124 +163,121 @@
 
 .datasetFacts dt {
   font-family: var(--font-serif);
-  font-size: 2rem;
-  line-height: 1;
-  color: var(--ivory);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--white);
 }
 
 .datasetFacts dd {
-  margin: 0.6rem 0 0;
+  margin: 0.4rem 0 0;
   font-size: var(--fs-sm);
-  color: var(--petrol-300);
+  color: rgba(220, 234, 244, 0.78);
 }
 
-/* Indicatori */
+/* Tabella indicatori */
 
-.indicatorGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+.tableWrap {
+  overflow-x: auto;
 }
 
-.indicatorGroup {
-  display: block;
-  padding: 1.4rem 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--paper);
-  text-decoration: none;
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
 }
 
-.indicatorGroup:hover {
-  border-color: var(--sage-500);
-  box-shadow: var(--shadow);
+.table thead th {
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 1px solid var(--navy);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink-muted);
 }
 
-.indicatorHead {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+.table tbody {
+  border-bottom: 1px solid var(--rule);
 }
 
-.indicatorHead h3 {
+.table tbody th,
+.table td {
+  padding: 0.65rem 1rem 0.65rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table td {
+  border-top: 1px solid var(--rule-soft);
+}
+
+.table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.table tbody th {
+  width: 32%;
+  padding-top: 0.75rem;
+  font-family: var(--font-serif);
   font-size: 1rem;
+  font-weight: 600;
 }
 
-.indicatorIcon {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  padding: 7px;
-  border-radius: 9px;
-  background: var(--sage-100);
-  color: var(--petrol-900);
+.table tbody th a {
+  color: var(--navy);
+  text-decoration: none;
 }
 
-.indicatorGroup ul {
-  list-style: none;
-  font-size: var(--fs-sm);
-}
-
-.indicatorGroup li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem 0;
-  border-top: 1px dashed var(--line-soft);
+.table tbody th a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .unit {
-  flex: none;
-  max-width: 45%;
-  text-align: right;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
+  white-space: nowrap;
 }
 
-/* Criteri: schema a imbuto */
+/* Criteri: schema dei passaggi di selezione */
 
 .pipeline {
   display: grid;
-  gap: 0.75rem;
   list-style: none;
+  border-top: 1px solid var(--rule);
 }
 
 .pipeline li {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1.75rem;
   align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .pipelineBar {
   justify-self: end;
   width: var(--w);
-  height: 64px;
-  border-radius: 10px;
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 14px),
-    var(--sage-200);
-  transition: background-color 0.3s var(--ease);
-}
-
-.pipeline li:last-child .pipelineBar {
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 14px),
-    var(--petrol-900);
+  height: 40px;
+  background: var(--blue-soft);
 }
 
 .pipeline li:nth-child(2) .pipelineBar {
-  background-color: var(--sage-300);
+  background: #a9c8e0;
 }
 
 .pipeline li:nth-child(3) .pipelineBar {
-  background-color: var(--sage-500);
+  background: var(--blue-mid);
+}
+
+.pipeline li:last-child .pipelineBar {
+  background: var(--navy);
 }
 
 .pipelineText h3 {
+  margin: 0.1rem 0 0.2rem;
   font-size: 1.0625rem;
-  margin: 0.15rem 0 0.25rem;
 }
 
 .pipelineText p {
@@ -325,62 +286,85 @@
 }
 
 .pipelineStep {
-  font-size: 0.6875rem !important;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lime-ink) !important;
+  font-size: var(--fs-xs) !important;
+  font-weight: 600;
+  color: var(--blue) !important;
 }
 
 .figNote {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  align-items: center;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   font-size: var(--fs-xs);
-  color: var(--ink-faint);
+  font-style: italic;
+  color: var(--ink-muted);
 }
 
 .timelineCard {
   margin-top: 2.5rem;
-  padding: 1.75rem 2rem 1.5rem;
-  border-radius: var(--radius-lg);
-  background: var(--ivory);
-  border: 1px solid var(--line-soft);
+  padding: 1.5rem 1.75rem 1.4rem;
+  background: var(--cool);
+  border: 1px solid var(--rule);
 }
 
 .timelineCard h3 {
-  margin-bottom: 1.5rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--petrol-700);
+  margin-bottom: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
 }
 
 @media (max-width: 760px) {
   .objectives,
-  .indicatorGrid,
   .datasetCard {
     grid-template-columns: 1fr;
   }
 
   .pipeline li {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.6rem;
   }
 
   .pipelineBar {
     justify-self: start;
-    height: 12px;
+    height: 8px;
   }
 
   .questions li {
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: 2.5rem minmax(0, 1fr);
   }
 
   .questions p {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody,
+  .table tr {
+    display: block;
+  }
+
+  .table tbody {
+    padding: 0.75rem 0;
+  }
+
+  .table tbody th {
+    display: block;
+    flex-basis: 100%;
+    width: auto;
+    padding: 0 0 0.35rem;
+  }
+
+  .table tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  .table td {
+    border: 0;
+    padding: 0.3rem 0;
   }
 }

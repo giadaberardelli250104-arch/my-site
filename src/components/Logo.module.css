@@ -1,64 +1,63 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  color: var(--petrol-900);
+  gap: 0.8rem;
+  color: var(--navy);
 }
 
 .mark {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   flex: none;
 }
 
-.ring {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
+.square {
+  fill: var(--navy);
 }
 
-.grid {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.1;
-  opacity: 0.55;
-}
-
-.dot {
-  fill: var(--lime);
-  stroke: var(--paper);
-  stroke-width: 2;
+.bars {
+  stroke: var(--blue-soft);
+  stroke-width: 2.4;
 }
 
 .text {
   display: flex;
   flex-direction: column;
-  line-height: 1;
+  gap: 0.2rem;
+  line-height: 1.1;
 }
 
 .name {
-  font-size: 1.0625rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
 }
 
 .tagline {
-  margin-top: 0.35rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
   color: var(--ink-muted);
 }
 
 .light {
-  color: var(--ivory);
+  color: var(--white);
 }
 
-.light .dot {
-  stroke: var(--petrol-900);
+.light .square {
+  fill: var(--blue);
 }
 
 .light .tagline {
-  color: var(--petrol-300);
+  color: var(--blue-soft);
+  opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+  .tagline {
+    display: none;
+  }
+
+  .name {
+    font-size: 1.0625rem;
+  }
 }

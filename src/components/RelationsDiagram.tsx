@@ -1,5 +1,4 @@
 import { DIMENSIONS, type DimensionId } from '../data/content';
-import { DimensionIcon } from './DimensionIcon';
 import styles from './RelationsDiagram.module.css';
 
 interface Node {
@@ -87,7 +86,7 @@ export function RelationsDiagram() {
 
         {EDGES.filter((e) => e.label).map((e) => (
           <g key={`label-${e.d}`} className={styles.edgeLabel} transform={`translate(${e.lx} ${e.ly})`}>
-            <rect x={-82} y={-22} width={164} height={44} rx={8} />
+            <rect x={-82} y={-22} width={164} height={44} rx={2} />
             <text y={-4} textAnchor="middle">
               {e.label![0]}
             </text>
@@ -101,17 +100,14 @@ export function RelationsDiagram() {
           const outcome = n.id === 'esiti';
           return (
             <g key={n.id} transform={`translate(${n.x} ${n.y})`} className={outcome ? styles.nodeOutcome : styles.node}>
-              <rect width={W} height={H} rx={14} />
-              <svg x={18} y={18} width={30} height={30} className={styles.nodeIcon}>
-                <DimensionIcon id={n.id} />
-              </svg>
-              <text x={60} y={33} className={styles.nodeTitle}>
+              <rect width={W} height={H} rx={2} />
+              <text x={20} y={36} className={styles.nodeTitle}>
                 {n.lines[0]}
               </text>
-              <text x={60} y={53} className={styles.nodeTitle}>
+              <text x={20} y={58} className={styles.nodeTitle}>
                 {n.lines[1]}
               </text>
-              <text x={60} y={82} className={styles.nodeMeta}>
+              <text x={20} y={86} className={styles.nodeMeta}>
                 {count(n.id)} {count(n.id) === 1 ? 'indicatore' : 'indicatori'}
               </text>
             </g>
@@ -124,7 +120,6 @@ export function RelationsDiagram() {
         <ol className={styles.compactNodes}>
           {NODES.map((n) => (
             <li key={n.id} className={n.id === 'esiti' ? styles.compactOutcome : undefined}>
-              <DimensionIcon id={n.id} className={styles.compactIcon} />
               <span>{n.lines.join(' ')}</span>
             </li>
           ))}
@@ -138,7 +133,7 @@ export function RelationsDiagram() {
       </div>
 
       <figcaption className={styles.legend}>
-        <span className="illustrative-note">Schema concettuale</span>
+        <span className={styles.legendNote}>Schema concettuale.</span>
         <span className={styles.legendItem}>
           <svg viewBox="0 0 36 10" aria-hidden="true">
             <path d="M1 5h30" className={styles.edgeModel} />

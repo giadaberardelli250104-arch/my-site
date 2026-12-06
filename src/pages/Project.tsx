@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArticleLayout, type TocItem } from '../components/ArticleLayout';
 import { ButtonLink } from '../components/Button';
 import { CtaBand } from '../components/CtaBand';
-import { DimensionIcon } from '../components/DimensionIcon';
 import { PageHeader } from '../components/PageHeader';
 import { PeriodTimeline } from '../components/PeriodTimeline';
 import { DIMENSIONS, INDICATOR_COUNT, OBJECTIVES, PROJECT, RESEARCH_QUESTIONS, SOURCE } from '../data/content';
@@ -48,7 +47,7 @@ export default function Project() {
   return (
     <>
       <PageHeader
-        eyebrow="Il progetto"
+        section="Il progetto"
         title="Ricchezza, risorse sanitarie e salute: il disegno della ricerca"
         lead="Il contesto, le domande, gli obiettivi e i dati su cui si basa l’analisi degli andamenti mondiali della salute tra il 2000 e il 2023."
         meta={[
@@ -63,7 +62,6 @@ export default function Project() {
         {/* ---------- Contesto ---------- */}
         <section className={styles.block} aria-labelledby="contesto">
           <header className={styles.blockHeader}>
-            <span className={styles.blockIndex}>01</span>
             <h2 id="contesto">Contesto della ricerca</h2>
           </header>
           <div className={styles.prose}>
@@ -89,7 +87,6 @@ export default function Project() {
         {/* ---------- Domande ---------- */}
         <section className={styles.block} aria-labelledby="domande">
           <header className={styles.blockHeader}>
-            <span className={styles.blockIndex}>02</span>
             <h2 id="domande">Domande di ricerca</h2>
           </header>
           <ol className={styles.questions}>
@@ -105,7 +102,6 @@ export default function Project() {
         {/* ---------- Obiettivi ---------- */}
         <section className={styles.block} aria-labelledby="obiettivi">
           <header className={styles.blockHeader}>
-            <span className={styles.blockIndex}>03</span>
             <h2 id="obiettivi">Obiettivi</h2>
           </header>
           <div className={styles.objectives}>
@@ -117,10 +113,6 @@ export default function Project() {
             ))}
           </div>
           <aside className={styles.notice} aria-label="Obiettivi e risultati">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 11v5M12 7.5v.5" />
-            </svg>
             <p>
               <strong>Obiettivi e risultati.</strong> Questo sito descrive il disegno dell’analisi: obiettivi, dati e
               metodi. I risultati delle elaborazioni statistiche saranno consultabili nella{' '}
@@ -132,7 +124,6 @@ export default function Project() {
         {/* ---------- Dataset ---------- */}
         <section className={styles.block} aria-labelledby="dataset">
           <header className={styles.blockHeader}>
-            <span className={styles.blockIndex}>04</span>
             <h2 id="dataset">Dataset utilizzato</h2>
           </header>
           <div className={styles.datasetCard}>
@@ -144,7 +135,7 @@ export default function Project() {
                 Raccoglie indicatori ufficiali e comparabili a livello internazionale, con lunghe serie storiche. I dati
                 sono reperibili gratuitamente in formato CSV.
               </p>
-              <ButtonLink to={SOURCE.url} external icon="external" variant="secondary">
+              <ButtonLink to={SOURCE.url} external variant="secondary">
                 Vai al database WDI
               </ButtonLink>
             </div>
@@ -162,37 +153,44 @@ export default function Project() {
         {/* ---------- Indicatori ---------- */}
         <section className={styles.block} aria-labelledby="indicatori">
           <header className={styles.blockHeader}>
-            <span className={styles.blockIndex}>05</span>
             <h2 id="indicatori">Indicatori selezionati</h2>
           </header>
           <p className={styles.sectionLead}>
             Gli indicatori sono riconducibili a quattro dimensioni chiave. La descrizione completa, con le unità di
             misura, è nella pagina <Link to="/indicatori">Indicatori</Link>.
           </p>
-          <div className={styles.indicatorGrid}>
-            {DIMENSIONS.map((d) => (
-              <Link key={d.id} to={`/indicatori#${d.id}`} className={styles.indicatorGroup}>
-                <div className={styles.indicatorHead}>
-                  <DimensionIcon id={d.id} className={styles.indicatorIcon} />
-                  <h3>{d.name}</h3>
-                </div>
-                <ul>
-                  {d.indicators.map((ind) => (
-                    <li key={ind.name + ind.unit}>
-                      <span>{ind.name}</span>
-                      <span className={styles.unit}>{ind.unit}</span>
-                    </li>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <caption className="visually-hidden">Indicatori selezionati, per dimensione</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dimensione</th>
+                  <th scope="col">Indicatore</th>
+                  <th scope="col">Unità di misura</th>
+                </tr>
+              </thead>
+              {DIMENSIONS.map((d) => (
+                <tbody key={d.id}>
+                  {d.indicators.map((ind, i) => (
+                    <tr key={ind.name + ind.unit}>
+                      {i === 0 && (
+                        <th scope="rowgroup" rowSpan={d.indicators.length}>
+                          <Link to={`/indicatori#${d.id}`}>{d.name}</Link>
+                        </th>
+                      )}
+                      <td>{ind.name}</td>
+                      <td className={styles.unit}>{ind.unit}</td>
+                    </tr>
                   ))}
-                </ul>
-              </Link>
-            ))}
+                </tbody>
+              ))}
+            </table>
           </div>
         </section>
 
         {/* ---------- Criteri ---------- */}
         <section className={styles.block} aria-labelledby="criteri">
           <header className={styles.blockHeader}>
-            <span className={styles.blockIndex}>06</span>
             <h2 id="criteri">Criteri di selezione geografica e temporale</h2>
           </header>
           <p className={styles.sectionLead}>
@@ -204,7 +202,7 @@ export default function Project() {
                 <div className={styles.pipelineBar} aria-hidden="true" />
                 <div className={styles.pipelineText}>
                   <p className={styles.pipelineStep}>
-                    {String(i + 1).padStart(2, '0')} · {p.step}
+                    Passo {i + 1} · {p.step}
                   </p>
                   <h3>{p.title}</h3>
                   <p>{p.text}</p>
@@ -213,8 +211,7 @@ export default function Project() {
             ))}
           </ol>
           <p className={styles.figNote}>
-            <span className="illustrative-note">Schema</span>
-            La lunghezza delle barre indica il succedersi dei filtri e non è proporzionale al numero di dati.
+            Schema: la lunghezza delle barre indica il succedersi dei filtri e non è proporzionale al numero di dati.
           </p>
           <div className={styles.timelineCard}>
             <h3>Finestra temporale</h3>

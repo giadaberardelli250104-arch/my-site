@@ -2,66 +2,38 @@
   width: 100%;
   height: auto;
   overflow: visible;
+  --dot: var(--blue-mid);
+  --line: var(--rule);
+  --label: var(--ink-faint);
+}
+
+.light {
+  --dot: rgba(220, 234, 244, 0.6);
+  --line: rgba(220, 234, 244, 0.22);
+  --label: rgba(220, 234, 244, 0.6);
 }
 
 .sphere {
-  fill: rgba(229, 235, 225, 0.45);
-  stroke: var(--sage-300);
+  fill: none;
+  stroke: var(--line);
   stroke-width: 1;
 }
 
 .parallel {
-  stroke: var(--sage-300);
+  stroke: var(--line);
   stroke-width: 0.8;
-  stroke-dasharray: 2 5;
-}
-
-.equator {
-  stroke: var(--sage-500);
-  stroke-width: 0.9;
-  stroke-dasharray: 6 5;
+  stroke-dasharray: 2 4;
 }
 
 .dots {
   fill: none;
-  stroke-width: 4.1;
+  stroke: var(--dot);
+  stroke-width: 3.6;
   stroke-linecap: round;
-  animation: reveal 1.6s var(--ease) 0.15s both;
 }
 
 .labels text {
   font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  fill: var(--ink-faint);
-}
-
-.scan {
-  fill: var(--lime);
-  opacity: 0;
-  animation: scan 1.6s var(--ease) 0.15s both;
-}
-
-@keyframes reveal {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes scan {
-  0% {
-    opacity: 0.9;
-    transform: translateX(0);
-  }
-  85% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(958px);
-  }
+  fill: var(--label);
 }

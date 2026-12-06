@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react';
+import { PROVIDER_LABEL, type DashboardProvider } from '../config/dashboard';
 import styles from './DashboardEmbed.module.css';
 
 export const DASHBOARD_EMBED_ID = 'dashboard-embed';
 
 interface DashboardEmbedProps {
-  /** Indirizzo di una dashboard pubblicata esternamente: viene caricata in un iframe. */
+  /** Indirizzo di una dashboard pubblicata (Power BI, Tableau, app web): viene caricata in un iframe. */
   src?: string | null;
+  /** Piattaforma della dashboard, per l'etichetta e le proporzioni del riquadro. */
+  provider?: DashboardProvider;
   /** Titolo accessibile dell'iframe. */
   title?: string;
   /** In alternativa a `src`: il componente della dashboard da mostrare nel contenitore. */
@@ -16,26 +19,36 @@ interface DashboardEmbedProps {
  * Contenitore della dashboard interattiva.
  * - con `children` mostra il componente fornito;
  * - con `src` incorpora la dashboard esterna in un iframe;
- * - senza nessuno dei due resta uno spazio vuoto predisposto.
+ * - senza nessuno dei due mostra lo spazio predisposto, con una nota discreta.
  */
-export function DashboardEmbed({ src, title = 'Dashboard interattiva', children }: DashboardEmbedProps) {
+export function DashboardEmbed({ src, provider = 'web', title = 'Dashboard interattiva', children }: DashboardEmbedProps) {
   const mode = children ? 'component' : src ? 'iframe' : 'empty';
 
   return (
-    <div id={DASHBOARD_EMBED_ID} className={`${styles.frame} ${styles[mode]}`} data-embed-mode={mode}>
+    <div
+      id={DASHBOARD_EMBED_ID}
+      className={`${styles.frame} ${styles[mode]} ${styles[provider]}`}
+      data-embed-mode={mode}
+      data-provider={provider}
+    >
       <div className={styles.bar}>
-        <span className={styles.barTitle}>
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M3.5 3.5h5.5v7H3.5zM11 3.5h5.5v4H11zM11 9.5h5.5v7H11zM3.5 12.5h5.5v4H3.5z" />
-          </svg>
-          Area dashboard
+        <span className={styles.barTitle}>Dashboard interattiva</span>
+        <span className={styles.barMeta}>
+          {mode === 'empty' && (
+            <span className={styles.status}>
+              <span className={styles.statusDot} aria-hidden="true" />
+              In attesa di collegamento
+            </span>
+          )}
+          {mode === 'iframe' && src && (
+            <>
+              <span>{PROVIDER_LABEL[provider]}</span>
+              <a className={styles.barLink} href={src} target="_blank" rel="noopener noreferrer">
+                Apri a schermo intero ↗<span className="visually-hidden"> (si apre in una nuova scheda)</span>
+              </a>
+            </>
+          )}
         </span>
-        {mode === 'iframe' && src && (
-          <a className={styles.barLink} href={src} target="_blank" rel="noopener noreferrer">
-            Apri in una nuova scheda
-            <span className="visually-hidden"> (si apre in una nuova scheda)</span>
-          </a>
-        )}
       </div>
 
       <div className={styles.viewport}>
@@ -55,11 +68,10 @@ export function DashboardEmbed({ src, title = 'Dashboard interattiva', children 
 
         {mode === 'empty' && (
           <div className={styles.placeholder}>
-            <span className={styles.corner} data-pos="tl" aria-hidden="true" />
-            <span className={styles.corner} data-pos="tr" aria-hidden="true" />
-            <span className={styles.corner} data-pos="bl" aria-hidden="true" />
-            <span className={styles.corner} data-pos="br" aria-hidden="true" />
-            <p className={styles.placeholderText}>Spazio riservato alla dashboard interattiva</p>
+            <p className={styles.placeholderTitle}>La dashboard interattiva sarà visualizzata in questo spazio.</p>
+            <p className={styles.placeholderText}>
+              Lo strumento è in fase di predisposizione e verrà collegato alla pagina non appena pubblicato.
+            </p>
           </div>
         )}
       </div>
