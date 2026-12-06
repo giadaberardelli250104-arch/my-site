@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Button.module.css';
 
-type Variant = 'primary' | 'secondary' | 'inverse';
+type Variant = 'primary' | 'secondary' | 'inverse' | 'outlineLight';
 
 interface ButtonLinkProps {
   to: string;

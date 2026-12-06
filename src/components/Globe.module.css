@@ -1,0 +1,21 @@
+.globe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  --globe-land: #dceaf4;
+  --globe-grid: rgba(220, 234, 244, 0.13);
+  --globe-sphere: #153a5e;
+  --globe-rim: rgba(220, 234, 244, 0.28);
+}
+
+.globe:active {
+  cursor: grabbing;
+}
+
+.globe:focus-visible {
+  outline: 2px solid var(--blue-soft);
+  outline-offset: -2px;
+  border-radius: 50%;
+}

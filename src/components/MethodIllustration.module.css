@@ -73,3 +73,34 @@
   stroke-linecap: round;
   stroke-dasharray: 5 3;
 }
+
+/* Al cambio di metodo la linea principale si disegna e le serie compaiono */
+.accentLine,
+.series {
+  stroke-dasharray: 220;
+  animation: draw 0.9s var(--ease) both;
+}
+
+.seriesAlt,
+.bar,
+.barAlt,
+.point,
+.pointSoft,
+.pointAlt {
+  animation: appear 0.5s var(--ease) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

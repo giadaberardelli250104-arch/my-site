@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { NAV_ITEMS } from '../config/navigation';
-import { SOURCE } from '../data/content';
 import { Logo } from './Logo';
 import styles from './Header.module.css';
 
@@ -26,21 +25,7 @@ export function Header() {
   const pages = NAV_ITEMS.filter((item) => item.to !== '/dashboard');
 
   return (
-    <>
-      <div className={styles.utility}>
-        <div className={`container ${styles.utilityInner}`}>
-          <p>Progetto universitario di analisi economico-statistica</p>
-          <p className={styles.utilitySource}>
-            Dati:{' '}
-            <a href={SOURCE.url} target="_blank" rel="noopener noreferrer">
-              {SOURCE.name}, {SOURCE.publisher}
-              <span className="visually-hidden"> (si apre in una nuova scheda)</span>
-            </a>
-          </p>
-        </div>
-      </div>
-
-      <header className={`${styles.header} ${open ? styles.isOpen : ''}`}>
+    <header className={`${styles.header} ${open ? styles.isOpen : ''}`}>
         <div className={`container ${styles.bar}`}>
           <Link to="/" className={styles.brand} aria-label="Global Health Dashboard — torna alla home">
             <Logo />
@@ -79,7 +64,6 @@ export function Header() {
             </NavLink>
           </nav>
         </div>
-      </header>
-    </>
+    </header>
   );
 }

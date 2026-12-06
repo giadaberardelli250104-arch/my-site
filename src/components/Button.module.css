@@ -53,3 +53,14 @@
 .inverse:hover {
   background: var(--blue-soft);
 }
+
+.outlineLight {
+  background: transparent;
+  border-color: rgba(220, 234, 244, 0.45);
+  color: var(--white);
+}
+
+.outlineLight:hover {
+  border-color: var(--white);
+  background: rgba(220, 234, 244, 0.08);
+}

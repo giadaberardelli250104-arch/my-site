@@ -11,8 +11,7 @@ export function Footer() {
         <div className={styles.about}>
           <Logo tone="light" showTagline={false} />
           <p className={styles.description}>
-            {PROJECT.subtitle}. Progetto universitario di analisi dei dati sulle relazioni tra sviluppo economico,
-            finanziamento sanitario, risorse assistenziali ed esiti di salute.
+            {PROJECT.subtitle}.
           </p>
         </div>
 
